@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduMatrix — Mfumo wa Chuo</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary: #2563eb;
+  --primary-light: #eff6ff;
+  --primary-dark: #1d4ed8;
+  --bg: #f5f7fa;
+  --white: #ffffff;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --muted: #64748b;
+  --danger: #ef4444;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --sidebar-w: 220px;
+  --radius: 10px;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+
+/* ─── PAGES ─── */
+.page { display: none; min-height: 100vh; }
+.page.on { display: flex; }
+
+/* ─── LANDING ─── */
+#pg-land {
+  background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #60a5fa 100%);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem;
+}
+.land-logo { text-align: center; color: #fff; }
+.land-logo h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; }
+.land-logo p  { opacity: 0.8; margin-top: 0.3rem; font-size: 0.9rem; }
+
+.portals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  width: 100%;
+  max-width: 800px;
+}
+.portal {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 14px;
+  padding: 1.5rem 1.25rem;
+  cursor: pointer;
+  color: #fff;
+  text-align: center;
+  transition: background 0.2s, transform 0.2s;
+}
+.portal:hover { background: rgba(255,255,255,0.25); transform: translateY(-2px); }
+.portal-icon { font-size: 2rem; margin-bottom: 0.6rem; }
+.portal h3   { font-size: 0.95rem; font-weight: 700; }
+.portal span { font-size: 0.78rem; opacity: 0.75; }
+.portal-tag  {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-size: 0.65rem;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.tag-admin   { background: #fbbf24; color: #78350f; }
+.tag-cr1     { background: #34d399; color: #064e3b; }
+.tag-cr2     { background: #60a5fa; color: #1e3a8a; }
+.tag-cr3     { background: #f87171; color: #7f1d1d; }
+
+/* ─── LOGIN ─── */
+#pg-login {
+  background: var(--bg);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2rem;
+}
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.back-btn:hover { color: var(--primary); }
+.login-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+}
+.login-card h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 0.25rem; }
+.login-card p  { color: var(--muted); font-size: 0.82rem; margin-bottom: 1.5rem; }
+.login-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.badge-admin { background: #fef3c7; color: #92400e; }
+.badge-cr1   { background: #d1fae5; color: #065f46; }
+.badge-cr2   { background: #dbeafe; color: #1e3a8a; }
+.badge-cr3   { background: #fee2e2; color: #7f1d1d; }
+
+/* ─── FORM ELEMENTS ─── */
+label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 0.35rem; text-transform: uppercase; letter-spacing: 0.05em; }
+input, select, textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: var(--text);
+  background: var(--white);
+  outline: none;
+  transition: border-color 0.2s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+.fg { margin-bottom: 1rem; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* ─── BUTTONS ─── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: opacity 0.15s, transform 0.15s;
+}
+.btn:hover { opacity: 0.85; transform: translateY(-1px); }
+.btn-primary { background: var(--primary); color: #fff; width: 100%; justify-content: center; padding: 0.75rem; }
+.btn-sm      { padding: 0.4rem 0.85rem; font-size: 0.78rem; }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-blue    { background: var(--primary); color: #fff; }
+.btn-red     { background: var(--danger); color: #fff; }
+.btn-green   { background: var(--success); color: #fff; }
+.btn-amber   { background: var(--warning); color: #fff; }
+.btn-full    { width: 100%; justify-content: center; }
+
+/* ─── DASHBOARD LAYOUT ─── */
+#pg-dash { flex-direction: row; }
+
+.sidebar {
+  width: var(--sidebar-w);
+  min-height: 100vh;
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.sb-top {
+  padding: 1.25rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.sb-logo { font-size: 1rem; font-weight: 800; color: var(--primary); }
+.sb-role { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+
+.sb-nav  { padding: 0.75rem 0.5rem; flex: 1; }
+.nav-lbl { font-size: 0.65rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; padding: 0 0.5rem; margin: 0.75rem 0 0.3rem; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.15s;
+  margin-bottom: 2px;
+}
+.nav-item:hover   { background: var(--bg); color: var(--text); }
+.nav-item.active  { background: var(--primary-light); color: var(--primary); font-weight: 700; }
+.nav-ico          { font-size: 1rem; width: 18px; text-align: center; }
+
+.sb-foot {
+  padding: 1rem;
+  border-top: 1px solid var(--border);
+}
+.user-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+.avatar {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: var(--primary-light);
+  color: var(--primary);
+  flex-shrink: 0;
+}
+.user-info .uname { font-size: 0.82rem; font-weight: 700; }
+.user-info .urole { font-size: 0.68rem; color: var(--muted); }
+
+/* ─── MAIN ─── */
+.main {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+  min-width: 0;
+}
+.pg-title { font-size: 1.3rem; font-weight: 800; margin-bottom: 0.25rem; }
+.pg-sub   { color: var(--muted); font-size: 0.82rem; margin-bottom: 1.5rem; }
+
+/* ─── PANELS ─── */
+.panel { display: none; }
+.panel.on { display: block; }
+
+/* ─── CARDS ─── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 1.25rem;
+}
+.card-head {
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.card-head h3 { font-size: 0.92rem; font-weight: 700; }
+.card-body    { padding: 1.1rem; }
+
+/* ─── STATS ─── */
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+.stat {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+.stat-lbl { font-size: 0.72rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-val { font-size: 1.8rem; font-weight: 800; margin: 0.2rem 0; line-height: 1; }
+.stat-sub { font-size: 0.72rem; color: var(--muted); }
+.c-blue   { color: var(--primary); }
+.c-green  { color: var(--success); }
+.c-amber  { color: var(--warning); }
+.c-red    { color: var(--danger); }
+
+/* ─── TABLE ─── */
+.tbl-wrap { overflow-x: auto; }
+table     { width: 100%; border-collapse: collapse; }
+th { padding: 0.6rem 0.9rem; text-align: left; font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; background: var(--bg); border-bottom: 1px solid var(--border); }
+td { padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #fafafa; }
+
+.badge    { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; }
+.b-blue   { background: #dbeafe; color: #1e40af; }
+.b-green  { background: #d1fae5; color: #065f46; }
+.b-amber  { background: #fef3c7; color: #92400e; }
+.b-red    { background: #fee2e2; color: #7f1d1d; }
+.b-gray   { background: #f1f5f9; color: var(--muted); }
+
+.act-group { display: flex; gap: 0.4rem; }
+.search-in { width: 200px; }
+
+/* ─── EMPTY STATE ─── */
+.empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--muted);
+}
+.empty-ico { font-size: 2.5rem; margin-bottom: 0.75rem; }
+.empty h4  { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; color: var(--text); }
+.empty p   { font-size: 0.82rem; }
+
+/* ─── TIMETABLE ─── */
+.tt-wrap { overflow-x: auto; }
+.tt {
+  display: grid;
+  grid-template-columns: 70px repeat(5,1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-width: 600px;
+}
+.tt-cell {
+  background: var(--white);
+  padding: 0.5rem;
+  min-height: 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.tt-hdr  { background: var(--bg); font-size: 0.72rem; font-weight: 700; color: var(--muted); text-align: center; text-transform: uppercase; min-height: auto; padding: 0.45rem; }
+.tt-time { font-size: 0.68rem; color: var(--muted); font-weight: 600; text-align: center; background: var(--bg); }
+.tt-lesson {
+  background: var(--primary-light);
+  border-left: 3px solid var(--primary);
+  border-radius: 5px;
+  padding: 4px 6px;
+  font-size: 0.74rem;
+}
+.tt-lesson .subj { font-weight: 700; color: var(--primary); }
+.tt-lesson .room { color: var(--muted); font-size: 0.68rem; margin-top: 1px; }
+.tt-lesson.lab   { background: #fef3c7; border-color: var(--warning); }
+.tt-lesson.lab .subj { color: #92400e; }
+
+.tt-controls { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.tt-slot-edit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* ─── NOTIFICATIONS ─── */
+.notif-list { display: flex; flex-direction: column; gap: 0.6rem; }
+.notif-item {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  align-items: flex-start;
+}
+.notif-dot { width: 9px; height: 9px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; }
+.notif-title { font-size: 0.88rem; font-weight: 700; }
+.notif-body  { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+.notif-meta  { font-size: 0.7rem; color: var(--muted); margin-top: 4px; }
+.notif-actions { margin-left: auto; display: flex; gap: 0.3rem; }
+
+/* ─── FYP ─── */
+.proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px,1fr)); gap: 1rem; }
+.proj-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  transition: border-color 0.2s;
+}
+.proj-card:hover { border-color: var(--primary); }
+.proj-year  { font-size: 0.68rem; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 0.4rem; }
+.proj-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.3rem; }
+.proj-student { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.6rem; }
+.proj-tags  { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.proj-tag   { background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 2px 8px; font-size: 0.66rem; color: var(--muted); font-weight: 600; }
+.proj-acts  { display: flex; gap: 0.4rem; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border); }
+
+/* ─── MODAL ─── */
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(15,23,42,0.4);
+  backdrop-filter: blur(4px);
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.overlay.on { display: flex; }
+.modal {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 460px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+.modal h3 { font-size: 1rem; font-weight: 800; margin-bottom: 1.25rem; }
+.modal-close {
+  position: absolute; top: 1rem; right: 1rem;
+  background: var(--bg); border: none; border-radius: 6px;
+  width: 28px; height: 28px; cursor: pointer; font-size: 0.85rem;
+  color: var(--muted); display: flex; align-items: center; justify-content: center;
+}
+.modal-close:hover { color: var(--text); }
+.modal-foot { display: flex; gap: 0.6rem; margin-top: 1.25rem; }
+.modal-foot .btn { flex: 1; justify-content: center; }
+
+/* ─── TOAST ─── */
+.toast {
+  position: fixed; bottom: 1.5rem; right: 1.5rem;
+  background: var(--text); color: #fff;
+  padding: 0.7rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 999;
+  display: flex; align-items: center; gap: 0.5rem;
+  opacity: 0; transform: translateY(10px);
+  transition: all 0.25s;
+  pointer-events: none;
+  max-width: 300px;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:640px) {
+  .sidebar { width: 52px; }
+  .sb-top .sb-logo, .sb-top .sb-role, .nav-item span, .nav-lbl, .user-info { display: none; }
+  .nav-item { justify-content: center; }
+  .user-row .avatar { margin: 0 auto; }
+  .row2 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ LANDING ══════════════ -->
+<div id="pg-land" class="page on">
+  <div class="land-logo">
+    <h1>🎓 EduMatrix</h1>
+    <p>Mfumo wa Usimamizi wa Chuo · Chagua aina ya akaunti yako</p>
+  </div>
+  <div class="portals">
+    <div class="portal" onclick="toLogin('admin')">
+      <div class="portal-icon">🛡️</div>
+      <h3>Super Admin</h3>
+      <span>Usimamizi kamili</span>
+      <div><span class="portal-tag tag-admin">Admin</span></div>
+    </div>
+    <div class="portal" onclick="toLogin('cr1')">
+      <div class="portal-icon">📗</div>
+      <h3>CR — Mwaka 1</h3>
+      <span>Kiongozi, darasa la 1</span>
+      <div><span class="portal-tag tag-cr1">Year 1</span></div>
+    </div>
+    <div class="portal" onclick="toLogin('cr2')">
+      <div class="portal-icon">📘</div>
+      <h3>CR — Mwaka 2</h3>
+      <span>Kiongozi, darasa la 2</span>
+      <div><span class="portal-tag tag-cr2">Year 2</span></div>
+    </div>
+    <div class="portal" onclick="toLogin('cr3')">
+      <div class="portal-icon">📕</div>
+      <h3>CR — Mwaka 3</h3>
+      <span>Kiongozi, darasa la 3</span>
+      <div><span class="portal-tag tag-cr3">Year 3</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ LOGIN ══════════════ -->
+<div id="pg-login" class="page">
+  <button class="back-btn" onclick="show('land')">← Rudi</button>
+  <div class="login-card">
+    <span class="login-badge" id="lbadge"></span>
+    <h2 id="ltitle">Ingia</h2>
+    <p id="lsub">Weka taarifa zako</p>
+    <div class="fg"><label>Jina la Mtumiaji</label><input id="lu" placeholder="jina..."/></div>
+    <div class="fg"><label>Nywila</label><input id="lp" type="password" placeholder="••••••"/></div>
+    <button class="btn btn-primary" onclick="doLogin()">Ingia</button>
+    <p style="text-align:center;color:var(--muted);font-size:0.72rem;margin-top:0.75rem">
+      Demo: admin/1234 · cr1/1234 · cr2/1234 · cr3/1234
+    </p>
+  </div>
+</div>
+
+<!-- ══════════════ DASHBOARD ══════════════ -->
+<div id="pg-dash" class="page">
+
+  <nav class="sidebar">
+    <div class="sb-top">
+      <div class="sb-logo">◈ EduMatrix</div>
+      <div class="sb-role" id="sb-role">—</div>
+    </div>
+    <div class="sb-nav">
+      <div class="nav-lbl">Mwanzo</div>
+      <div class="nav-item active" onclick="nav('overview',this)"><span class="nav-ico">⊞</span><span>Dashibodi</span></div>
+
+      <div class="nav-lbl admin-only">Usimamizi</div>
+      <div class="nav-item admin-only" onclick="nav('crs',this)"><span class="nav-ico">👥</span><span>Simamia CR</span></div>
+      <div class="nav-item admin-only" onclick="nav('passwords',this)"><span class="nav-ico">🔑</span><span>Nywila za CR</span></div>
+
+      <div class="nav-lbl">Zana</div>
+      <div class="nav-item" onclick="nav('timetable',this)"><span class="nav-ico">📅</span><span>Ratiba</span></div>
+      <div class="nav-item" onclick="nav('notifs',this)"><span class="nav-ico">🔔</span><span>Arifa</span></div>
+      <div class="nav-item" onclick="nav('fyp',this)"><span class="nav-ico">🗂️</span><span>FYP Repository</span></div>
+    </div>
+    <div class="sb-foot">
+      <div class="user-row">
+        <div class="avatar" id="sb-av">?</div>
+        <div class="user-info">
+          <div class="uname" id="sb-name">—</div>
+          <div class="urole" id="sb-urole">—</div>
+        </div>
+      </div>
+      <button class="btn btn-outline btn-full btn-sm" onclick="logout()">↩ Toka</button>
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <!-- OVERVIEW -->
+    <div class="panel on" id="panel-overview">
+      <div class="pg-title">Dashibodi</div>
+      <div class="pg-sub" id="ov-sub">Habari</div>
+
+      <div class="stats" id="ov-stats">
+        <div class="stat">
+          <div class="stat-lbl">Wanafunzi</div>
+          <div class="stat-val c-blue" id="st-students">0</div>
+          <div class="stat-sub">Hakuna bado</div>
+        </div>
+        <div class="stat">
+          <div class="stat-lbl">CR Waliopo</div>
+          <div class="stat-val c-green" id="st-crs">0</div>
+          <div class="stat-sub">Hakuna bado</div>
+        </div>
+        <div class="stat">
+          <div class="stat-lbl">Projects FYP</div>
+          <div class="stat-val c-amber" id="st-fyp">0</div>
+          <div class="stat-sub">Hakuna bado</div>
+        </div>
+        <div class="stat">
+          <div class="stat-lbl">Arifa</div>
+          <div class="stat-val c-red" id="st-notifs">0</div>
+          <div class="stat-sub">Hakuna bado</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>📋 Shughuli za Hivi Karibuni</h3></div>
+        <div class="card-body">
+          <div class="empty" id="ov-empty">
+            <div class="empty-ico">📭</div>
+            <h4>Hakuna shughuli bado</h4>
+            <p>Shughuli zitaonekana hapa baada ya kutumia mfumo</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MANAGE CRS (admin) -->
+    <div class="panel" id="panel-crs">
+      <div class="pg-title">Simamia CR</div>
+      <div class="pg-sub">Angalia na hariri akaunti za viongozi wa madarasa</div>
+      <div class="card">
+        <div class="card-head">
+          <h3>👥 Orodha ya CR</h3>
+          <div style="display:flex;gap:0.5rem">
+            <input class="search-in" placeholder="🔍 Tafuta..." oninput="searchTable(this,'cr-tbody')"/>
+            <button class="btn btn-blue btn-sm" onclick="openModal('m-add-cr')">+ Ongeza</button>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Jina</th><th>Mwaka</th><th>Email</th><th>Simu</th><th>Hali</th><th>Vitendo</th></tr></thead>
+            <tbody id="cr-tbody">
+              <!-- filled by JS -->
+            </tbody>
+          </table>
+          <div class="empty" id="cr-empty" style="display:none">
+            <div class="empty-ico">👤</div>
+            <h4>Hakuna CR waliosajiliwa</h4>
+            <p>Bonyeza "+ Ongeza" kuandika CR wa kwanza</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHANGE PASSWORDS (admin) -->
+    <div class="panel" id="panel-passwords">
+      <div class="pg-title">Nywila za CR</div>
+      <div class="pg-sub">Badilisha nywila za viongozi wa madarasa</div>
+      <div class="card">
+        <div class="card-head"><h3>🔑 Badilisha Nywila</h3></div>
+        <div class="card-body">
+          <div class="row2">
+            <div class="fg">
+              <label>Chagua CR</label>
+              <select id="pw-who">
+                <option value="">-- Chagua CR --</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Nywila Mpya</label>
+              <input type="password" id="pw-new" placeholder="••••••"/>
+            </div>
+            <div class="fg">
+              <label>Thibitisha Nywila</label>
+              <input type="password" id="pw-confirm" placeholder="••••••"/>
+            </div>
+          </div>
+          <button class="btn btn-blue btn-sm" onclick="changePassword()">🔐 Badilisha</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>📜 Historia</h3></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>CR</th><th>Tarehe</th><th>Alibadilishwa na</th></tr></thead>
+            <tbody id="pw-hist"></tbody>
+          </table>
+          <div class="empty" id="pw-empty">
+            <div class="empty-ico">📄</div>
+            <h4>Hakuna historia bado</h4>
+            <p>Mabadiliko ya nywila yataonekana hapa</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIMETABLE -->
+    <div class="panel" id="panel-timetable">
+      <div class="pg-title">Ratiba ya Masomo</div>
+      <div class="pg-sub">Angalia, ongeza na hariri vipindi vya darasa</div>
+      <div class="card">
+        <div class="card-head">
+          <h3>📅 Ratiba — Wiki Hii</h3>
+          <div class="tt-controls">
+            <select id="tt-year-sel" onchange="renderTT()" style="width:auto;padding:0.4rem 0.7rem;font-size:0.82rem">
+              <option value="1">Mwaka 1</option>
+              <option value="2">Mwaka 2</option>
+              <option value="3">Mwaka 3</option>
+            </select>
+            <button class="btn btn-blue btn-sm" onclick="openModal('m-add-slot')">+ Ongeza Kipindi</button>
+            <button class="btn btn-amber btn-sm" onclick="toast('📤','Arifa ya ratiba imetumwa!')">📤 Tuma Arifa</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="tt-wrap" id="tt-container"><!-- filled by renderTT() --></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="panel" id="panel-notifs">
+      <div class="pg-title">Arifa &amp; Vikumbusho</div>
+      <div class="pg-sub">Tuma na simamia taarifa kwa wanafunzi</div>
+      <div class="card">
+        <div class="card-head"><h3>✉️ Tuma Arifa Mpya</h3></div>
+        <div class="card-body">
+          <div class="row2">
+            <div class="fg">
+              <label>Aina ya Arifa</label>
+              <select id="n-type">
+                <option>Mtihani</option><option>Assignment</option>
+                <option>Mabadiliko ya Ratiba</option><option>Hafla</option><option>Nyingine</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Njia</label>
+              <select id="n-method"><option>SMS + Email</option><option>SMS tu</option><option>Email tu</option></select>
+            </div>
+          </div>
+          <div class="fg">
+            <label>Ujumbe</label>
+            <textarea id="n-msg" rows="3" placeholder="Andika ujumbe hapa..."></textarea>
+          </div>
+          <div class="fg">
+            <label>Tarehe ya tukio (hiari)</label>
+            <input type="date" id="n-date"/>
+          </div>
+          <button class="btn btn-blue btn-sm" onclick="sendNotif()">📤 Tuma Arifa</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>🔔 Arifa Zilizotumwa</h3></div>
+        <div class="card-body">
+          <div class="notif-list" id="notif-list">
+            <div class="empty" id="notif-empty">
+              <div class="empty-ico">🔕</div>
+              <h4>Hakuna arifa bado</h4>
+              <p>Arifa zitaonekana hapa baada ya kutuma</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FYP REPOSITORY -->
+    <div class="panel" id="panel-fyp">
+      <div class="pg-title">FYP Repository</div>
+      <div class="pg-sub">Hifadhi ya miradi ya wanafunzi waliohitimu</div>
+      <div class="card">
+        <div class="card-head">
+          <h3>🔍 Tafuta Projects</h3>
+          <button class="btn btn-blue btn-sm" onclick="openModal('m-add-fyp')">+ Ongeza Project</button>
+        </div>
+        <div class="card-body">
+          <div class="row2" style="margin-bottom:0">
+            <div class="fg" style="margin:0">
+              <label>Tafuta</label>
+              <input id="fyp-search" placeholder="Jina, mwaka, teknolojia..." oninput="renderFYP()"/>
+            </div>
+            <div class="fg" style="margin:0">
+              <label>Chuja Mwaka</label>
+              <select id="fyp-year" onchange="renderFYP()">
+                <option value="">Mwaka Wote</option>
+                <option>2025</option><option>2024</option><option>2023</option><option>2022</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="fyp-grid" class="proj-grid"></div>
+      <div class="empty" id="fyp-empty" style="display:none">
+        <div class="empty-ico">🗂️</div>
+        <h4>Hakuna project zilizopatikana</h4>
+        <p>Ongeza project au badilisha mwaka wa kutafuta</p>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ══════════════ MODALS ══════════════ -->
+
+<!-- Add/Edit CR -->
+<div class="overlay" id="m-add-cr">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('m-add-cr')">✕</button>
+    <h3 id="m-cr-title">➕ Ongeza CR</h3>
+    <input type="hidden" id="m-cr-id" value=""/>
+    <div class="fg"><label>Jina Kamili</label><input id="m-cr-name" placeholder="Amina Hassan"/></div>
+    <div class="row2">
+      <div class="fg"><label>Mwaka</label>
+        <select id="m-cr-year">
+          <option value="1">Mwaka 1</option><option value="2">Mwaka 2</option><option value="3">Mwaka 3</option>
+        </select>
+      </div>
+      <div class="fg"><label>Hali</label>
+        <select id="m-cr-status"><option value="active">Amilifu</option><option value="inactive">Haifanyi kazi</option></select>
+      </div>
+    </div>
+    <div class="fg"><label>Email</label><input id="m-cr-email" type="email" placeholder="email@chuo.ac.tz"/></div>
+    <div class="fg"><label>Simu</label><input id="m-cr-phone" placeholder="+255 ..."/></div>
+    <div class="fg" id="m-cr-pw-wrap"><label>Nywila</label><input id="m-cr-pw" type="password" placeholder="••••••"/></div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeModal('m-add-cr')">Ghairi</button>
+      <button class="btn btn-blue" onclick="saveCR()">💾 Hifadhi</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirm -->
+<div class="overlay" id="m-del">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('m-del')">✕</button>
+    <h3>🗑️ Thibitisha Kufuta</h3>
+    <p style="color:var(--muted);font-size:0.88rem">Una uhakika wa kufuta <b id="m-del-name"></b>? Hatua hii haiwezi kurudishwa.</p>
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeModal('m-del')">Ghairi</button>
+      <button class="btn btn-red" onclick="deleteCR()">Futa</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Timetable Slot -->
+<div class="overlay" id="m-add-slot">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('m-add-slot')">✕</button>
+    <h3 id="m-slot-title">📅 Ongeza Kipindi</h3>
+    <input type="hidden" id="m-slot-id"/>
+    <div class="row2">
+      <div class="fg"><label>Mwaka</label>
+        <select id="m-slot-year"><option value="1">Mwaka 1</option><option value="2">Mwaka 2</option><option value="3">Mwaka 3</option></select>
+      </div>
+      <div class="fg"><label>Siku</label>
+        <select id="m-slot-day">
+          <option>Jumatatu</option><option>Jumanne</option><option>Jumatano</option><option>Alhamisi</option><option>Ijumaa</option>
+        </select>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="fg"><label>Muda (Mwanzo)</label><input type="time" id="m-slot-start" value="08:00"/></div>
+      <div class="fg"><label>Muda (Mwisho)</label><input type="time" id="m-slot-end" value="10:00"/></div>
+    </div>
+    <div class="fg"><label>Somo</label><input id="m-slot-subj" placeholder="Mathematics..."/></div>
+    <div class="row2">
+      <div class="fg"><label>Chumba/Ukumbi</label><input id="m-slot-room" placeholder="Lab A..."/></div>
+      <div class="fg"><label>Mwalimu</label><input id="m-slot-teacher" placeholder="Dr. Kamau..."/></div>
+    </div>
+    <div class="fg"><label>Aina</label>
+      <select id="m-slot-type"><option value="normal">Kawaida</option><option value="lab">Maabara</option></select>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeModal('m-add-slot')">Ghairi</button>
+      <button class="btn btn-blue" onclick="saveSlot()">💾 Hifadhi</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Notif -->
+<div class="overlay" id="m-edit-notif">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('m-edit-notif')">✕</button>
+    <h3>✏️ Hariri Arifa</h3>
+    <input type="hidden" id="m-notif-id"/>
+    <div class="fg"><label>Ujumbe</label><textarea id="m-notif-msg" rows="3"></textarea></div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeModal('m-edit-notif')">Ghairi</button>
+      <button class="btn btn-blue" onclick="saveNotif()">💾 Hifadhi</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add/Edit FYP -->
+<div class="overlay" id="m-add-fyp">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('m-add-fyp')">✕</button>
+    <h3 id="m-fyp-title">📂 Ongeza Project</h3>
+    <input type="hidden" id="m-fyp-id"/>
+    <div class="fg"><label>Kichwa cha Project</label><input id="m-fyp-name" placeholder="Mfumo wa Hospitali..."/></div>
+    <div class="row2">
+      <div class="fg"><label>Mwanafunzi</label><input id="m-fyp-student" placeholder="Jina kamili..."/></div>
+      <div class="fg"><label>Mwaka</label>
+        <select id="m-fyp-year"><option>2025</option><option>2024</option><option>2023</option><option>2022</option></select>
+      </div>
+    </div>
+    <div class="fg"><label>Msimamizi</label><input id="m-fyp-sup" placeholder="Dr. ..."/></div>
+    <div class="fg"><label>Teknolojia (tenganisha kwa koma)</label><input id="m-fyp-tech" placeholder="Python, Flask, MySQL"/></div>
+    <div class="fg"><label>Maelezo mafupi</label><textarea id="m-fyp-desc" rows="2" placeholder="Muhtasari wa project..."></textarea></div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeModal('m-add-fyp')">Ghairi</button>
+      <button class="btn btn-green" onclick="saveFYP()">💾 Hifadhi</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast-el">✅ <span id="toast-msg"></span></div>
+
+<script>
+// ═══════════════ STATE ═══════════════
+let role = '';
+let crList = [];
+let slots  = [];
+let notifs = [];
+let fypList = [];
+let pwHist  = [];
+let toDelId = null;
+
+const DAYS = ['Jumatatu','Jumanne','Jumatano','Alhamisi','Ijumaa'];
+const CREDS = {
+  admin: {user:'admin', pass:'1234', name:'Super Admin'},
+  cr1:   {user:'cr1',   pass:'1234', name:'CR Mwaka 1'},
+  cr2:   {user:'cr2',   pass:'1234', name:'CR Mwaka 2'},
+  cr3:   {user:'cr3',   pass:'1234', name:'CR Mwaka 3'},
+};
+
+// ═══════════════ PAGE SWITCHING ═══════════════
+function show(pg) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  document.getElementById('pg-' + pg).classList.add('on');
+}
+function toLogin(r) {
+  role = r;
+  const labels = {admin:'SUPER ADMIN',cr1:'CR — MWAKA 1',cr2:'CR — MWAKA 2',cr3:'CR — MWAKA 3'};
+  const badgeCls = {admin:'badge-admin',cr1:'badge-cr1',cr2:'badge-cr2',cr3:'badge-cr3'};
+  const b = document.getElementById('lbadge');
+  b.textContent = labels[r];
+  b.className = 'login-badge ' + badgeCls[r];
+  document.getElementById('ltitle').textContent = 'Ingia — ' + labels[r];
+  document.getElementById('lsub').textContent = 'Weka taarifa zako kuendelea';
+  document.getElementById('lu').value = '';
+  document.getElementById('lp').value = '';
+  show('login');
+}
+function doLogin() {
+  const u = document.getElementById('lu').value.trim();
+  const p = document.getElementById('lp').value;
+  const c = CREDS[role];
+  if(u === c.user && p === c.pass) {
+    setupDash();
+    show('dash');
+    nav('overview', document.querySelector('.nav-item'));
+  } else {
+    toast('❌','Jina au nywila si sahihi!');
+  }
+}
+function setupDash() {
+  document.getElementById('sb-role').textContent = ({admin:'Super Admin',cr1:'CR — Mwaka 1',cr2:'CR — Mwaka 2',cr3:'CR — Mwaka 3'})[role];
+  document.getElementById('sb-name').textContent = CREDS[role].name;
+  document.getElementById('sb-urole').textContent = role;
+  document.getElementById('sb-av').textContent = CREDS[role].name[0].toUpperCase();
+  document.getElementById('ov-sub').textContent = 'Karibu, ' + CREDS[role].name;
+  // Admin-only nav
+  document.querySelectorAll('.admin-only').forEach(el => el.style.display = role === 'admin' ? '' : 'none');
+  // If CR, restrict timetable year to their year
+  if(role !== 'admin') {
+    const yr = role === 'cr1' ? '1' : role === 'cr2' ? '2' : '3';
+    document.getElementById('tt-year-sel').value = yr;
+  }
+  updateStats();
+  renderCRTable();
+  renderPwSelect();
+  renderTT();
+  renderNotifs();
+  renderFYP();
+}
+function logout() { show('land'); }
+
+// ═══════════════ NAVIGATION ═══════════════
+function nav(panelId, el) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('panel-' + panelId).classList.add('on');
+  if(el) el.classList.add('active');
+}
+
+// ═══════════════ STATS (honest) ═══════════════
+function updateStats() {
+  document.getElementById('st-students').textContent = 0;
+  document.getElementById('st-crs').textContent = crList.length;
+  document.getElementById('st-fyp').textContent = fypList.length;
+  document.getElementById('st-notifs').textContent = notifs.length;
+}
+
+// ═══════════════ CR MANAGEMENT ═══════════════
+function renderCRTable() {
+  const tbody = document.getElementById('cr-tbody');
+  const empty = document.getElementById('cr-empty');
+  if(crList.length === 0) {
+    tbody.innerHTML = '';
+    empty.style.display = '';
+    return;
+  }
+  empty.style.display = 'none';
+  tbody.innerHTML = crList.map((c,i) => `
+    <tr>
+      <td><b>${c.name}</b></td>
+      <td><span class="badge b-blue">Mwaka ${c.year}</span></td>
+      <td>${c.email||'—'}</td>
+      <td>${c.phone||'—'}</td>
+      <td><span class="badge ${c.status==='active'?'b-green':'b-gray'}">${c.status==='active'?'● Amilifu':'○ Amezimika'}</span></td>
+      <td><div class="act-group">
+        <button class="btn btn-outline btn-sm" onclick="editCR(${i})">✏️ Hariri</button>
+        <button class="btn btn-red btn-sm" onclick="confirmDel(${i})">🗑️</button>
+      </div></td>
+    </tr>`).join('');
+}
+function openModal(id) { document.getElementById(id).classList.add('on'); }
+function closeModal(id) { document.getElementById(id).classList.remove('on'); }
+
+function editCR(i) {
+  const c = crList[i];
+  document.getElementById('m-cr-title').textContent = '✏️ Hariri CR';
+  document.getElementById('m-cr-id').value = i;
+  document.getElementById('m-cr-name').value  = c.name;
+  document.getElementById('m-cr-year').value  = c.year;
+  document.getElementById('m-cr-email').value = c.email||'';
+  document.getElementById('m-cr-phone').value = c.phone||'';
+  document.getElementById('m-cr-status').value = c.status||'active';
+  document.getElementById('m-cr-pw-wrap').style.display = 'none';
+  openModal('m-add-cr');
+}
+function confirmDel(i) {
+  toDelId = i;
+  document.getElementById('m-del-name').textContent = crList[i].name;
+  openModal('m-del');
+}
+function deleteCR() {
+  crList.splice(toDelId, 1);
+  closeModal('m-del');
+  renderCRTable();
+  renderPwSelect();
+  updateStats();
+  toast('🗑️','CR amefutwa!');
+}
+function saveCR() {
+  const id    = document.getElementById('m-cr-id').value;
+  const name  = document.getElementById('m-cr-name').value.trim();
+  const year  = document.getElementById('m-cr-year').value;
+  const email = document.getElementById('m-cr-email').value.trim();
+  const phone = document.getElementById('m-cr-phone').value.trim();
+  const status= document.getElementById('m-cr-status').value;
+  if(!name) { toast('⚠️','Weka jina la CR!'); return; }
+  if(id === '') {
+    const pw = document.getElementById('m-cr-pw').value;
+    if(!pw) { toast('⚠️','Weka nywila!'); return; }
+    crList.push({name,year,email,phone,status,pw});
+  } else {
+    crList[parseInt(id)] = {...crList[parseInt(id)], name,year,email,phone,status};
+  }
+  closeModal('m-add-cr');
+  document.getElementById('m-cr-id').value = '';
+  document.getElementById('m-cr-pw-wrap').style.display = '';
+  document.getElementById('m-cr-title').textContent = '➕ Ongeza CR';
+  renderCRTable();
+  renderPwSelect();
+  updateStats();
+  toast('✅','Imehifadhiwa!');
+}
+document.getElementById('m-add-cr').querySelector('.modal').addEventListener('click', e => e.stopPropagation());
+
+// ═══════════════ PASSWORDS ═══════════════
+function renderPwSelect() {
+  const sel = document.getElementById('pw-who');
+  sel.innerHTML = '<option value="">-- Chagua CR --</option>' +
+    crList.map((c,i) => `<option value="${i}">${c.name} (Mwaka ${c.year})</option>`).join('');
+}
+function changePassword() {
+  const idx = document.getElementById('pw-who').value;
+  const nw  = document.getElementById('pw-new').value;
+  const nc  = document.getElementById('pw-confirm').value;
+  if(idx === '') { toast('⚠️','Chagua CR kwanza!'); return; }
+  if(!nw)        { toast('⚠️','Weka nywila mpya!'); return; }
+  if(nw !== nc)  { toast('❌','Nywila hazilingani!'); return; }
+  crList[parseInt(idx)].pw = nw;
+  pwHist.unshift({cr: crList[parseInt(idx)].name, date: now(), by: 'Super Admin'});
+  document.getElementById('pw-new').value = '';
+  document.getElementById('pw-confirm').value = '';
+  renderPwHist();
+  toast('🔐','Nywila imebadilishwa!');
+}
+function renderPwHist() {
+  const tbody = document.getElementById('pw-hist');
+  const empty = document.getElementById('pw-empty');
+  if(pwHist.length === 0) { tbody.innerHTML = ''; empty.style.display = ''; return; }
+  empty.style.display = 'none';
+  tbody.innerHTML = pwHist.map(h => `<tr><td>${h.cr}</td><td>${h.date}</td><td>${h.by}</td></tr>`).join('');
+}
+
+// ═══════════════ TIMETABLE ═══════════════
+function renderTT() {
+  const yr  = document.getElementById('tt-year-sel').value;
+  const filtered = slots.filter(s => s.year == yr);
+  const container = document.getElementById('tt-container');
+
+  // Build grid: rows = time slots unique sorted, cols = days
+  const times = [...new Set(filtered.map(s => s.start + '-' + s.end))].sort();
+
+  if(filtered.length === 0) {
+    container.innerHTML = `<div class="empty"><div class="empty-ico">📭</div><h4>Hakuna vipindi vya Mwaka ${yr}</h4><p>Bonyeza "+ Ongeza Kipindi" kuanza</p></div>`;
+    return;
+  }
+
+  let html = `<div class="tt" style="grid-template-columns:80px repeat(5,1fr)">
+    <div class="tt-cell tt-hdr"></div>
+    ${DAYS.map(d => `<div class="tt-cell tt-hdr">${d}</div>`).join('')}`;
+
+  for(const t of times) {
+    const [start,end] = t.split('-');
+    html += `<div class="tt-cell tt-time">${start}<br>${end}</div>`;
+    for(const day of DAYS) {
+      const s = filtered.find(x => x.start===start && x.end===end && x.day===day);
+      if(s) {
+        const cls = s.type === 'lab' ? 'tt-lesson lab' : 'tt-lesson';
+        html += `<div class="tt-cell"><div class="${cls}">
+          <div class="subj">${s.subj}</div>
+          <div class="room">${s.room||''} ${s.teacher?'· '+s.teacher:''}</div>
+          <div style="display:flex;gap:3px;margin-top:4px">
+            <button class="btn btn-sm btn-outline" style="padding:2px 6px;font-size:0.65rem" onclick="editSlot('${s.id}')">✏️</button>
+            <button class="btn btn-sm btn-red" style="padding:2px 6px;font-size:0.65rem" onclick="deleteSlot('${s.id}')">🗑️</button>
+          </div>
+        </div></div>`;
+      } else {
+        html += `<div class="tt-cell"></div>`;
+      }
+    }
+  }
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function openAddSlot() {
+  document.getElementById('m-slot-title').textContent = '📅 Ongeza Kipindi';
+  document.getElementById('m-slot-id').value = '';
+  document.getElementById('m-slot-year').value = document.getElementById('tt-year-sel').value;
+  document.getElementById('m-slot-subj').value = '';
+  document.getElementById('m-slot-room').value = '';
+  document.getElementById('m-slot-teacher').value = '';
+  openModal('m-add-slot');
+}
+function editSlot(id) {
+  const s = slots.find(x => x.id === id);
+  if(!s) return;
+  document.getElementById('m-slot-title').textContent = '✏️ Hariri Kipindi';
+  document.getElementById('m-slot-id').value    = id;
+  document.getElementById('m-slot-year').value  = s.year;
+  document.getElementById('m-slot-day').value   = s.day;
+  document.getElementById('m-slot-start').value = s.start;
+  document.getElementById('m-slot-end').value   = s.end;
+  document.getElementById('m-slot-subj').value  = s.subj;
+  document.getElementById('m-slot-room').value  = s.room||'';
+  document.getElementById('m-slot-teacher').value = s.teacher||'';
+  document.getElementById('m-slot-type').value  = s.type||'normal';
+  openModal('m-add-slot');
+}
+function saveSlot() {
+  const id      = document.getElementById('m-slot-id').value;
+  const year    = document.getElementById('m-slot-year').value;
+  const day     = document.getElementById('m-slot-day').value;
+  const start   = document.getElementById('m-slot-start').value;
+  const end     = document.getElementById('m-slot-end').value;
+  const subj    = document.getElementById('m-slot-subj').value.trim();
+  const room    = document.getElementById('m-slot-room').value.trim();
+  const teacher = document.getElementById('m-slot-teacher').value.trim();
+  const type    = document.getElementById('m-slot-type').value;
+  if(!subj) { toast('⚠️','Weka jina la somo!'); return; }
+  if(!start || !end) { toast('⚠️','Weka muda!'); return; }
+  if(id) {
+    const idx = slots.findIndex(x => x.id === id);
+    slots[idx] = {id, year, day, start, end, subj, room, teacher, type};
+  } else {
+    // Check duplicate
+    const dup = slots.find(s => s.year==year && s.day===day && s.start===start);
+    if(dup) { toast('⚠️','Kipindi hiki kipo tayari!'); return; }
+    slots.push({id: uid(), year, day, start, end, subj, room, teacher, type});
+  }
+  closeModal('m-add-slot');
+  renderTT();
+  toast('✅','Kipindi kimehifadhiwa!');
+}
+function deleteSlot(id) {
+  slots = slots.filter(s => s.id !== id);
+  renderTT();
+  toast('🗑️','Kipindi kimefutwa!');
+}
+
+// ═══════════════ NOTIFICATIONS ═══════════════
+function sendNotif() {
+  const type = document.getElementById('n-type').value;
+  const method = document.getElementById('n-method').value;
+  const msg  = document.getElementById('n-msg').value.trim();
+  const date = document.getElementById('n-date').value;
+  if(!msg) { toast('⚠️','Andika ujumbe kwanza!'); return; }
+  notifs.unshift({id: uid(), type, method, msg, date: date||'', sent: now()});
+  document.getElementById('n-msg').value = '';
+  document.getElementById('n-date').value = '';
+  updateStats();
+  renderNotifs();
+  logActivity('Arifa imetumwa: ' + type);
+  toast('📤','Arifa imetumwa!');
+}
+function renderNotifs() {
+  const list  = document.getElementById('notif-list');
+  const empty = document.getElementById('notif-empty');
+  if(notifs.length === 0) { list.innerHTML = ''; list.appendChild(empty); empty.style.display = ''; return; }
+  empty.style.display = 'none';
+  const dots = {Mtihani:'#ef4444',Assignment:'#f59e0b','Mabadiliko ya Ratiba':'#3b82f6',Hafla:'#22c55e',Nyingine:'#94a3b8'};
+  list.innerHTML = notifs.map(n => `
+    <div class="notif-item">
+      <div class="notif-dot" style="background:${dots[n.type]||'#94a3b8'}"></div>
+      <div style="flex:1">
+        <div class="notif-title">${n.type}</div>
+        <div class="notif-body">${n.msg}</div>
+        <div class="notif-meta">${n.sent} · ${n.method}${n.date?' · Tarehe: '+n.date:''}</div>
+      </div>
+      <div class="notif-actions">
+        <button class="btn btn-sm btn-outline" onclick="editNotifOpen('${n.id}')">✏️</button>
+        <button class="btn btn-sm btn-red" onclick="deleteNotif('${n.id}')">🗑️</button>
+      </div>
+    </div>`).join('');
+}
+function editNotifOpen(id) {
+  const n = notifs.find(x => x.id === id);
+  document.getElementById('m-notif-id').value  = id;
+  document.getElementById('m-notif-msg').value = n.msg;
+  openModal('m-edit-notif');
+}
+function saveNotif() {
+  const id  = document.getElementById('m-notif-id').value;
+  const msg = document.getElementById('m-notif-msg').value.trim();
+  if(!msg) { toast('⚠️','Andika ujumbe!'); return; }
+  const n = notifs.find(x => x.id === id);
+  if(n) n.msg = msg;
+  closeModal('m-edit-notif');
+  renderNotifs();
+  toast('✅','Arifa imesasishwa!');
+}
+function deleteNotif(id) {
+  notifs = notifs.filter(n => n.id !== id);
+  updateStats();
+  renderNotifs();
+  toast('🗑️','Arifa imefutwa!');
+}
+
+// ═══════════════ FYP ═══════════════
+function saveFYP() {
+  const id      = document.getElementById('m-fyp-id').value;
+  const name    = document.getElementById('m-fyp-name').value.trim();
+  const student = document.getElementById('m-fyp-student').value.trim();
+  const year    = document.getElementById('m-fyp-year').value;
+  const sup     = document.getElementById('m-fyp-sup').value.trim();
+  const tech    = document.getElementById('m-fyp-tech').value.trim();
+  const desc    = document.getElementById('m-fyp-desc').value.trim();
+  if(!name || !student) { toast('⚠️','Weka kichwa na jina la mwanafunzi!'); return; }
+
+  // Prevent duplicate title
+  const dupIdx = fypList.findIndex(f => f.name.toLowerCase() === name.toLowerCase() && f.id !== id);
+  if(dupIdx >= 0) { toast('❌','Project yenye kichwa hiki ipo tayari!'); return; }
+
+  if(id) {
+    const idx = fypList.findIndex(f => f.id === id);
+    fypList[idx] = {id, name, student, year, sup, tech, desc};
+  } else {
+    fypList.push({id: uid(), name, student, year, sup, tech, desc});
+  }
+  closeModal('m-add-fyp');
+  updateStats();
+  renderFYP();
+  toast('✅','Project imehifadhiwa!');
+}
+function editFYP(id) {
+  const f = fypList.find(x => x.id === id);
+  document.getElementById('m-fyp-title').textContent = '✏️ Hariri Project';
+  document.getElementById('m-fyp-id').value      = id;
+  document.getElementById('m-fyp-name').value    = f.name;
+  document.getElementById('m-fyp-student').value = f.student;
+  document.getElementById('m-fyp-year').value    = f.year;
+  document.getElementById('m-fyp-sup').value     = f.sup||'';
+  document.getElementById('m-fyp-tech').value    = f.tech||'';
+  document.getElementById('m-fyp-desc').value    = f.desc||'';
+  openModal('m-add-fyp');
+}
+function deleteFYP(id) {
+  fypList = fypList.filter(f => f.id !== id);
+  updateStats();
+  renderFYP();
+  toast('🗑️','Project imefutwa!');
+}
+function renderFYP() {
+  const q    = (document.getElementById('fyp-search').value||'').toLowerCase();
+  const yr   = document.getElementById('fyp-year').value;
+  const grid = document.getElementById('fyp-grid');
+  const empty= document.getElementById('fyp-empty');
+  let filtered = fypList;
+  if(yr)   filtered = filtered.filter(f => f.year === yr);
+  if(q)    filtered = filtered.filter(f => (f.name+f.student+f.tech+f.year).toLowerCase().includes(q));
+  if(filtered.length === 0) { grid.innerHTML = ''; empty.style.display = ''; return; }
+  empty.style.display = 'none';
+  grid.innerHTML = filtered.map(f => {
+    const tags = (f.tech||'').split(',').map(t=>t.trim()).filter(Boolean);
+    return `<div class="proj-card">
+      <div class="proj-year">${f.year}</div>
+      <div class="proj-title">${f.name}</div>
+      <div class="proj-student">👤 ${f.student}${f.sup?' · 🎓 '+f.sup:''}</div>
+      ${f.desc?`<p style="font-size:0.78rem;color:var(--muted);margin-bottom:0.5rem">${f.desc}</p>`:''}
+      <div class="proj-tags">${tags.map(t=>`<span class="proj-tag">${t}</span>`).join('')}</div>
+      <div class="proj-acts">
+        <button class="btn btn-sm btn-outline" onclick="editFYP('${f.id}')">✏️ Hariri</button>
+        <button class="btn btn-sm btn-red" onclick="deleteFYP('${f.id}')">🗑️ Futa</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════ ACTIVITY LOG ═══════════════
+const actLog = [];
+function logActivity(msg) {
+  actLog.unshift({msg, time: now()});
+  const empty = document.getElementById('ov-empty');
+  if(actLog.length > 0) {
+    empty.style.display = 'none';
+    // simple list
+    const el = document.querySelector('#panel-overview .card-body');
+    el.innerHTML = actLog.slice(0,8).map(a =>
+      `<div style="display:flex;justify-content:space-between;padding:0.55rem 0;border-bottom:1px solid var(--border);font-size:0.83rem">
+        <span>${a.msg}</span><span style="color:var(--muted);font-size:0.72rem">${a.time}</span>
+      </div>`).join('');
+  }
+}
+
+// ═══════════════ UTILITIES ═══════════════
+function uid()  { return Math.random().toString(36).slice(2,8); }
+function now()  { return new Date().toLocaleString('sw-TZ'); }
+function searchTable(inp, tbodyId) {
+  const q = inp.value.toLowerCase();
+  document.querySelectorAll('#'+tbodyId+' tr').forEach(r => {
+    r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+let toastTimer;
+function toast(ico, msg) {
+  clearTimeout(toastTimer);
+  document.getElementById('toast-el').firstChild.textContent = ico + ' ';
+  document.getElementById('toast-msg').textContent = msg;
+  document.getElementById('toast-el').classList.add('show');
+  toastTimer = setTimeout(() => document.getElementById('toast-el').classList.remove('show'), 3000);
+}
+
+// Close overlay on bg click
+document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', e => { if(e.target===o) o.classList.remove('on'); }));
+
+// Enter key on login
+document.addEventListener('keydown', e => {
+  if(e.key==='Enter' && document.getElementById('pg-login').classList.contains('on')) doLogin();
+});
+
+// Init: slot modal button fix
+document.getElementById('m-add-slot').querySelector('.modal-close').onclick = () => closeModal('m-add-slot');
+</script>
+</body>
+</html>
